@@ -53,7 +53,6 @@ function getScheduleForDate(date) {
     const targetDate = startOfDay(date);
     const specialUpdate = getSpecialScheduleUpdate(targetDate);
     const dayOfWeek = targetDate.getDay();
-    const isTuesdayAfterIndigenousPeoplesDay = isTuesdayAfterHoliday(targetDate, getIndigenousPeoplesDay(targetDate.getFullYear()));
     const isTuesdayAfterSundayHoliday = isTuesdayAfterSundayHolidayClosure(targetDate);
 
     if (specialUpdate) {
@@ -64,7 +63,7 @@ function getScheduleForDate(date) {
         return null;
     }
 
-    if (dayOfWeek === 1 || dayOfWeek === 4 || isTuesdayAfterIndigenousPeoplesDay || isTuesdayAfterSundayHoliday) {
+    if (dayOfWeek === 1 || dayOfWeek === 4 || isTuesdayAfterSundayHoliday) {
         return {
             openingTime: setTime(targetDate, 8, 0),
             closingTime: setTime(targetDate, 19, 45)
@@ -155,8 +154,6 @@ function getHolidaysForYear(year) {
         new Date(year, 6, 4),
         // Labor Day
         getFirstMondayOfMonth(year, 8),
-        // Columbus/Indigenous People Day
-        getIndigenousPeoplesDay(year),
         // Thanksgiving Day
         getNthWeekdayOfMonth(year, 10, 4, 4),
         // Christmas Day
@@ -164,14 +161,6 @@ function getHolidaysForYear(year) {
         // Durham Fair Saturday
         getLastSaturdayOfMonth(year, 8)
     ];
-}
-
-function getIndigenousPeoplesDay(year) {
-    return getNthWeekdayOfMonth(year, 9, 1, 2);
-}
-
-function isTuesdayAfterHoliday(date, holiday) {
-    return holiday && date.getDay() === 2 && isSameDate(addDays(holiday, 1), date);
 }
 
 function isTuesdayAfterSundayHolidayClosure(date) {
