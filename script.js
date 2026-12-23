@@ -8,6 +8,18 @@ const SPECIAL_SCHEDULE_UPDATES = {
         openingTime: "08:00",
         closingTime: "19:45",
         reason: "Open because it's the day after labor day...even though it's usually closed on Tuesdays."
+    },
+    "2026-12-24": {
+        status: "open",
+        openingTime: "08:00",
+        closingTime: "12:00",
+        reason: "Closing at noon for Christmas Eve."
+    },
+    "2026-12-31": {
+        status: "open",
+        openingTime: "08:00",
+        closingTime: "12:00",
+        reason: "Closing at noon for New Year's Eve."
     }
 };
 
@@ -38,7 +50,7 @@ function isTransferStationOpen(targetDate = new Date(), now = new Date()) {
         };
     }
 
-    const isOpenNow = now >= schedule.openingTime && now <= schedule.closingTime;
+    const isOpenNow = now >= schedule.openingTime && now < schedule.closingTime;
 
     return {
         status: isOpenNow ? "YES" : "NO",
